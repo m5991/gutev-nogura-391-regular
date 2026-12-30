@@ -1,15 +1,15 @@
 == 1. Lean: compile the file and print the axioms
-⚠ [18250/18252] Built Selections391 (5.9s)
+⚠ [18250/18252] Built Selections391 (6.4s)
 warning: Selections391.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-info: Selections391.lean:555:0: 'clopen_pi_base_of_quasiRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:556:0: 'dense_selectionValues_of_quasiRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:557:0: 'quasiRegular_of_regularSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:558:0: 'clopen_pi_base_of_regularSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:559:0: 'dense_selectionValues_of_regularSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:560:0: 'clopen_pi_base_of_metrizableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:561:0: 'dense_selectionValues_of_metrizableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:562:0: 'clopen_pi_base_of_dense_selectionValues' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Selections391.lean:563:0: 'selection_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:553:0: 'clopen_pi_base_of_quasiRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:554:0: 'dense_selectionValues_of_quasiRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:555:0: 'quasiRegular_of_regularSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:556:0: 'clopen_pi_base_of_regularSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:557:0: 'dense_selectionValues_of_regularSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:558:0: 'clopen_pi_base_of_metrizableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:559:0: 'dense_selectionValues_of_metrizableSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:560:0: 'clopen_pi_base_of_dense_selectionValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Selections391.lean:561:0: 'selection_tfae' depends on axioms: [propext, Classical.choice, Quot.sound]
 ⚠ [18251/18252] Ran Selections391:irArts
 warning: Selections391.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 Build completed successfully (18252 jobs).

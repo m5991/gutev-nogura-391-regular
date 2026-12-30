@@ -50,9 +50,10 @@ def QuasiRegular (X : Type*) [TopologicalSpace X] : Prop :=
 
 /-! ## Proof of the main theorem
 
-The steps follow the written proof: `isClopen_fact2a`, `isClopen_fact2b`, `fact1`, `step_points` (the
+The steps follow the written proof: `isClopen_fact1a`, `isClopen_fact1b`, `fact2`, `step_points` (the
 lemma), `good_step` (one step of the construction), `no_chain` (the limit). The written proof uses
-finite sets `F`; here `F` is only assumed to be closed. -/
+finite sets `F`; here `F` is only assumed to be closed. In `step_points` and `good_step` the set `G` is
+`G₁` or `G₂ = U`, and `H` is `G₁`. -/
 
 namespace Selections391
 
@@ -83,8 +84,8 @@ theorem sel_insert_mem [T1Space X] (hf : IsSelection (closedFamily X) f)
     {F : Set X} (hF : IsClosed F) (z : X) : f (insert z F) ∈ insert z F :=
   hf.2 _ (insert_mem_closedFamily hF z)
 
-/-- Fact 2, first half. -/
-theorem isClopen_fact2a [T2Space X] (hf : IsSelection (closedFamily X) f)
+/-- Fact 1 (a). -/
+theorem isClopen_fact1a [T2Space X] (hf : IsSelection (closedFamily X) f)
     {F A : Set X} (hF : IsClosed F) (hA : IsClopen A) (hAF : Disjoint A F) :
     IsClopen {z | z ∈ A ∧ f (insert z F) = z} := by
   have hc := continuous_sel_insert hf hF
@@ -103,8 +104,8 @@ theorem isClopen_fact2a [T2Space X] (hf : IsSelection (closedFamily X) f)
     rw [h]
     exact hA.isOpen.inter (hF.isOpen_compl.preimage hc)
 
-/-- Fact 2, second half. -/
-theorem isClopen_fact2b [T2Space X] (hf : IsSelection (closedFamily X) f)
+/-- Fact 1 (b). -/
+theorem isClopen_fact1b [T2Space X] (hf : IsSelection (closedFamily X) f)
     {F A : Set X} (hF : IsClosed F) (hA : IsClopen A) {x : X} (hxA : x ∉ A) (hxF : x ∉ F) :
     IsClopen {z | z ∈ A ∧ f (insert x (insert z F)) = x} := by
   have hF' : IsClosed (insert x F) := (insert_mem_closedFamily hF x).2
@@ -136,10 +137,10 @@ theorem isClopen_fact2b [T2Space X] (hf : IsSelection (closedFamily X) f)
     rw [h]
     exact hA.isOpen.inter ((isOpen_ne_fun hc continuous_id).inter (hF.isOpen_compl.preimage hc))
 
-/-- Fact 1: if `U` contains no nonempty clopen set and `closure G ⊆ U`, then every clopen set
-which meets the open set `G` meets `closure G \ G`. -/
-theorem fact1 {U G V : Set X} (hU : ∀ W ⊆ U, IsClopen W → ¬ W.Nonempty) (hG : IsOpen G)
-    (hGU : closure G ⊆ U) (hV : IsClopen V) (hVG : (V ∩ G).Nonempty) :
+/-- Fact 2: if `U` contains no nonempty clopen set and `G ⊆ U` is open, then every clopen set which
+meets `G` meets `closure G \ G`. -/
+theorem fact2 {U G V : Set X} (hU : ∀ W ⊆ U, IsClopen W → ¬ W.Nonempty) (hG : IsOpen G)
+    (hGU : G ⊆ U) (hV : IsClopen V) (hVG : (V ∩ G).Nonempty) :
     (V ∩ (closure G \ G)).Nonempty := by
   by_contra h
   have hsub : V ∩ closure G ⊆ V ∩ G := by
@@ -150,14 +151,14 @@ theorem fact1 {U G V : Set X} (hU : ∀ W ⊆ U, IsClopen W → ¬ W.Nonempty) (
   have heq : V ∩ G = V ∩ closure G :=
     Subset.antisymm (inter_subset_inter_right _ subset_closure) hsub
   refine hU (V ∩ G) ?_ ⟨?_, hV.isOpen.inter hG⟩ hVG
-  · exact inter_subset_right.trans (subset_closure.trans hGU)
+  · exact inter_subset_right.trans hGU
   · rw [heq]
     exact hV.isClosed.inter isClosed_closure
 
 /-- The Lemma of the paper proof (for closed `F`). -/
 theorem step_points [T2Space X] [TotallySeparatedSpace X] (hf : IsSelection (closedFamily X) f)
     {U G H F V : Set X} (hU : ∀ W ⊆ U, IsClopen W → ¬ W.Nonempty) (hG : IsOpen G)
-    (hGU : closure G ⊆ U) (hH : IsOpen H) (hHG : H ⊆ G) (hF : IsClosed F) (hV : IsClopen V)
+    (hGU : G ⊆ U) (hH : IsOpen H) (hHG : H ⊆ G) (hF : IsClosed F) (hV : IsClopen V)
     (hVF : Disjoint V F) (hfix : ∀ z ∈ V, f (insert z F) = z) (hVH : (V ∩ H).Nonempty) :
     ∃ y ∈ V ∩ (closure G \ G), ∃ x ∈ V ∩ H, f (insert x (insert y F)) = x := by
   by_contra hcon
@@ -165,9 +166,9 @@ theorem step_points [T2Space X] [TotallySeparatedSpace X] (hf : IsSelection (clo
   have claim1 : ∀ x ∈ V ∩ H, ∀ z ∈ V ∩ G, z ≠ x → f (insert x (insert z F)) ≠ x := by
     intro x hx z hz hzx hval
     obtain ⟨A, hA, hzA, hxA⟩ := exists_isClopen_of_totally_separated hzx
-    have hQ := isClopen_fact2b hf hF (hV.inter hA) (x := x) (fun h => hxA h.2)
+    have hQ := isClopen_fact1b hf hF (hV.inter hA) (x := x) (fun h => hxA h.2)
       (disjoint_left.1 hVF hx.1)
-    obtain ⟨y, ⟨⟨hyV, -⟩, hy⟩, hyT⟩ := fact1 hU hG hGU hQ ⟨z, ⟨⟨hz.1, hzA⟩, hval⟩, hz.2⟩
+    obtain ⟨y, ⟨⟨hyV, -⟩, hy⟩, hyT⟩ := fact2 hU hG hGU hQ ⟨z, ⟨⟨hz.1, hzA⟩, hval⟩, hz.2⟩
     exact hcon ⟨y, ⟨hyV, hyT⟩, x, hx, hy⟩
   -- so for distinct points of `V ∩ H` the value lies in `F`
   have claim2 : ∀ x ∈ V ∩ H, ∀ z ∈ V ∩ H, z ≠ x → f (insert x (insert z F)) ∈ F := by
@@ -198,7 +199,7 @@ theorem step_points [T2Space X] [TotallySeparatedSpace X] (hf : IsSelection (clo
   have hopen : IsOpen ({x} : Set X) := by
     rw [← hsing]
     exact (hV.isOpen.inter hH).inter (hF.isOpen_compl.preimage hc)
-  exact hU {x} (singleton_subset_iff.2 (hGU (subset_closure (hHG hx.2))))
+  exact hU {x} (singleton_subset_iff.2 (hGU (hHG hx.2)))
     ⟨isClosed_singleton, hopen⟩ (singleton_nonempty x)
 
 /-- The state of the inductive construction. -/
@@ -223,7 +224,7 @@ theorem good_start [T2Space X] (hf : IsSelection (closedFamily X) f) {H : Set X}
 /-- One step of the inductive construction. -/
 theorem good_step [T2Space X] [TotallySeparatedSpace X] (hf : IsSelection (closedFamily X) f)
     {U G H F V : Set X} (hU : ∀ W ⊆ U, IsClopen W → ¬ W.Nonempty) (hG : IsOpen G)
-    (hGU : closure G ⊆ U) (hH : IsOpen H) (hHG : H ⊆ G) (h : Good f H F V) :
+    (hGU : G ⊆ U) (hH : IsOpen H) (hHG : H ⊆ G) (h : Good f H F V) :
     ∃ F' V' : Set X, Good f H F' V' ∧ F ⊆ F' ∧ F'.Nonempty ∧ f F' ∈ closure G \ G := by
   obtain ⟨y, hy, x, hx, hxy⟩ :=
     step_points hf hU hG hGU hH hHG h.closed h.clopen h.disj h.fix h.meets
@@ -239,7 +240,7 @@ theorem good_step [T2Space X] [TotallySeparatedSpace X] (hf : IsSelection (close
     · exact hzB hyB
     · exact disjoint_left.1 h.disj hzV hzF
   refine ⟨insert y F, {z | z ∈ V \ B ∧ f (insert z (insert y F)) = z}, ⟨hF',
-    isClopen_fact2a hf hF' hA hAF, ?_, fun z hz => hz.2, ⟨x, ⟨⟨hx.1, hxB⟩, hxy⟩, hx.2⟩⟩,
+    isClopen_fact1a hf hF' hA hAF, ?_, fun z hz => hz.2, ⟨x, ⟨⟨hx.1, hxB⟩, hxy⟩, hx.2⟩⟩,
     subset_insert _ _, insert_nonempty _ _, ?_⟩
   · exact hAF.mono_left fun z hz => hz.1
   · rw [h.fix y hy.1]
@@ -262,34 +263,33 @@ theorem tendsto_closure_iUnion {ι : Type*} [Preorder ι] {F : ι → Set X} (hF
 
 open Filter Topology in
 /-- The inductive construction and the limit argument: an open set `U` without nonempty clopen
-subsets cannot contain `H ⊆ G₁ ⊆ closure G₁ ⊆ G₂ ⊆ closure G₂ ⊆ U`. -/
+subsets cannot contain the closure of a nonempty open set `G₁`. -/
 theorem no_chain [T2Space X] [TotallySeparatedSpace X] (hf : IsSelection (closedFamily X) f)
-    {U G₁ G₂ H : Set X} (hU : ∀ W ⊆ U, IsClopen W → ¬ W.Nonempty)
-    (hG₁ : IsOpen G₁) (hG₂ : IsOpen G₂) (h₁₂ : closure G₁ ⊆ G₂) (h₂U : closure G₂ ⊆ U)
-    (hH : IsOpen H) (hHn : H.Nonempty) (hHG : H ⊆ G₁) : False := by
-  -- the two open sets are used alternately
-  let G : ℕ → Set X := fun n => if Even n then G₁ else G₂
+    {U G₁ : Set X} (hU : ∀ W ⊆ U, IsClopen W → ¬ W.Nonempty) (hUo : IsOpen U)
+    (hG₁ : IsOpen G₁) (hG₁n : G₁.Nonempty) (h₁ : closure G₁ ⊆ U) : False := by
+  -- the open sets `G₁` and `G₂ = U` are used alternately
+  let G : ℕ → Set X := fun n => if Even n then G₁ else U
   have hGo : ∀ n, IsOpen (G n) := fun n => by
     dsimp only [G]; split_ifs <;> assumption
-  have hGU : ∀ n, closure (G n) ⊆ U := fun n => by
+  have hGU : ∀ n, G n ⊆ U := fun n => by
     dsimp only [G]
     split_ifs
-    · exact h₁₂.trans (subset_closure.trans h₂U)
-    · exact h₂U
-  have hHGn : ∀ n, H ⊆ G n := fun n => by
+    · exact subset_closure.trans h₁
+    · exact Subset.rfl
+  have hHGn : ∀ n, G₁ ⊆ G n := fun n => by
     dsimp only [G]
     split_ifs
-    · exact hHG
-    · exact hHG.trans (subset_closure.trans h₁₂)
-  have step : ∀ (n : ℕ) (p : {p : Set X × Set X // Good f H p.1 p.2}),
-      ∃ q : {p : Set X × Set X // Good f H p.1 p.2},
+    · exact Subset.rfl
+    · exact subset_closure.trans h₁
+  have step : ∀ (n : ℕ) (p : {p : Set X × Set X // Good f G₁ p.1 p.2}),
+      ∃ q : {p : Set X × Set X // Good f G₁ p.1 p.2},
         p.1.1 ⊆ q.1.1 ∧ q.1.1.Nonempty ∧ f q.1.1 ∈ closure (G n) \ G n := by
     rintro n ⟨⟨F, V⟩, hp⟩
-    obtain ⟨F', V', hq, h1, h2, h3⟩ := good_step hf hU (hGo n) (hGU n) hH (hHGn n) hp
+    obtain ⟨F', V', hq, h1, h2, h3⟩ := good_step hf hU (hGo n) (hGU n) hG₁ (hHGn n) hp
     exact ⟨⟨⟨F', V'⟩, hq⟩, h1, h2, h3⟩
   choose next hsub hne hval using step
-  let s : ℕ → {p : Set X × Set X // Good f H p.1 p.2} :=
-    fun n => Nat.rec ⟨⟨∅, univ⟩, good_start hf hHn⟩ next n
+  let s : ℕ → {p : Set X × Set X // Good f G₁ p.1 p.2} :=
+    fun n => Nat.rec ⟨⟨∅, univ⟩, good_start hf hG₁n⟩ next n
   have hs : ∀ n, s (n + 1) = next n (s n) := fun n => rfl
   let F : ℕ → Set X := fun n => (s n).1.1
   have hmono : Monotone F := monotone_nat_of_le_succ fun n => by
@@ -321,14 +321,14 @@ theorem no_chain [T2Space X] [TotallySeparatedSpace X] (hf : IsSelection (closed
     have h := hFval (2 * n)
     have hG : G (2 * n) = G₁ := ite_eq_left (even_two_mul n)
     rwa [hG] at h
-  have hmem₂ : f (closure (⋃ n, F n)) ∈ closure G₂ \ G₂ := by
-    refine (hclosed G₂ hG₂).mem_of_tendsto
+  have hmem₂ : f (closure (⋃ n, F n)) ∈ closure U \ U := by
+    refine (hclosed U hUo).mem_of_tendsto
       (hlim.comp ((tendsto_add_atTop_nat 1).comp (tendsto_id.const_mul_atTop' (r := 2) two_pos)))
       (Eventually.of_forall fun n => ?_)
     have h := hFval (2 * n + 1)
-    have hG : G (2 * n + 1) = G₂ := ite_eq_right (by simp)
+    have hG : G (2 * n + 1) = U := ite_eq_right (by simp)
     rwa [hG] at h
-  exact hmem₂.2 (h₁₂ hmem₁.1)
+  exact hmem₂.2 (h₁ hmem₁.1)
 
 /-- `S ↦ S ∩ V` is continuous in the Vietoris topology when `V` is clopen. -/
 theorem continuous_inter_clopen {V : Set X} (hV : IsClopen V) :
@@ -452,7 +452,7 @@ theorem exists_clopen_of_sel_univ_mem [T2Space X] [TotallySeparatedSpace X]
       · exact y.2 h
       · exact (Finset.mem_erase.1 hw).1 (Subtype.ext hwy)
     obtain ⟨A, hA, hyA, hAF⟩ := exists_isClopen_disjoint_finite ((hFfin _).insert p) hyF
-    refine hcon ⟨_, ?_, isClopen_fact2a hf (hFfin (i.erase y)).isClosed hA
+    refine hcon ⟨_, ?_, isClopen_fact1a hf (hFfin (i.erase y)).isClosed hA
       (hAF.mono_right (subset_insert _ _)), ⟨(y : X), hyA, ?_⟩⟩
     · rintro w ⟨hwA, hw⟩
       have hwp : w ∈ ({p}ᶜ : Set X) := fun h =>
@@ -477,10 +477,8 @@ theorem clopen_pi_base_of_quasiRegular (X : Type*) [TopologicalSpace X] [T2Space
   intro U hU hUn
   by_contra hcon
   obtain ⟨f, hf⟩ := h
-  obtain ⟨G₂, hG₂, hG₂n, h₂⟩ := hq U hU hUn
-  obtain ⟨G₁, hG₁, hG₁n, h₁⟩ := hq G₂ hG₂ hG₂n
-  exact Selections391.no_chain hf (fun W hW hWc hWn => hcon ⟨W, hW, hWc, hWn⟩) hG₁ hG₂ h₁ h₂ hG₁ hG₁n
-    Subset.rfl
+  obtain ⟨G₁, hG₁, hG₁n, h₁⟩ := hq U hU hUn
+  exact Selections391.no_chain hf (fun W hW hWc hWn => hcon ⟨W, hW, hWc, hWn⟩) hU hG₁ hG₁n h₁
 
 /-- **Main theorem, second part.** Under the same assumptions the values `f X` of the continuous
 selections are dense in `X`. -/
@@ -526,8 +524,8 @@ theorem dense_selectionValues_of_metrizableSpace (X : Type*) [TopologicalSpace X
 
 /-! ## The three properties are equivalent -/
 
-/-- The converse direction (Gutev 2006, Theorem 2.1), without any regularity: if the values `f univ` of the continuous
-selections are dense, then every nonempty open set contains a nonempty clopen set. -/
+/-- The converse direction (Gutev 2006, Theorem 2.1), without any regularity: if the values
+`f univ` of the continuous selections are dense, then every nonempty open set contains a nonempty clopen set. -/
 theorem clopen_pi_base_of_dense_selectionValues (X : Type*) [TopologicalSpace X] [T2Space X]
     [TotallySeparatedSpace X] (hd : Dense (selectionValues X)) :
     ∀ U : Set X, IsOpen U → U.Nonempty → ∃ V ⊆ U, IsClopen V ∧ V.Nonempty := by

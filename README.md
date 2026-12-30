@@ -70,10 +70,11 @@ continuous selection for *every* nonempty open set Z ⊂ X. His proof already us
 uses the continuity of f at the closure of its union.
 
 **What we add.** Only F(X) itself needs a selection. (That X is totally disconnected must then be assumed;
-under Gutev's stronger hypothesis it follows, by his Corollary 5.3.) The new step is the lemma in Section 3 of
-the proof, and the construction in Section 4: the finite sets are chosen so that the selected points lie
-alternately in cl G₁ \ G₁ and in cl G₂ \ G₂, where G₁ and G₂ are open sets with cl G₁ ⊂ G₂. By continuity the
-selected points converge, so their limit would lie in both of these closed sets. But the two sets are disjoint.
+under Gutev's stronger hypothesis it follows, by his Corollary 5.3.) The new step is the lemma in Section
+3 of the proof, and the construction in Section 4: if an open set U contains no nonempty clopen set, and G
+is a nonempty open set with cl G ⊂ U, then finite sets can be chosen so that the selected points lie
+alternately in cl G \ G and in cl U \ U. By continuity the selected points converge, so their limit would
+lie in both of these closed sets. But the two sets are disjoint.
 
 ## Sources, and how we know them
 
@@ -91,9 +92,10 @@ selected points converge, so their limit would lie in both of these closed sets.
 
 ## How this was made
 
-AI agents (Claude, by Anthropic) found the theorem and the proof, wrote the Lean file and wrote this text, on
-29 December 2026. Other AI agents, which saw only the statement and the proof, searched for an error and found
-none. No human mathematician has taken part yet. Corrections and references to earlier work are welcome.
+AI agents (Claude, by Anthropic) found the theorem and the proof, wrote the Lean file and wrote this text,
+on 29 December 2026. Other AI agents searched the proof for an error and found none; three of them saw
+nothing but the statement and the proof. No human mathematician has taken part yet. Corrections and
+references to earlier work are welcome.
 
 ## Licence
 

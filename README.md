@@ -65,9 +65,9 @@ problem of its own (TBE-OP-11756).
 **The equivalence of 1 and 2.** It is Theorem 2.1 of Gutev (2006). We give a short direct proof.
 
 **The tools.** Gutev (2017, Theorem 5.4) proved that a regular space X has a clopen π-base if F(Z) has a
-continuous selection for *every* nonempty open set Z ⊂ X. His proof already uses that a set of the form
-{z : f(T ∪ {z}) = z} is clopen, and his Lemma 3.2 already builds an increasing sequence of closed sets and
-uses the continuity of f at the closure of its union.
+continuous selection for *every* nonempty open set Z ⊂ X. His proof already uses clopen sets that are given by
+the condition f(T ∪ {z}) = z for the points z of a clopen set disjoint from T, and his Lemma 3.2 already
+builds an increasing sequence of closed sets and uses the continuity of f at the closure of its union.
 
 **What we add.** Only F(X) itself needs a selection. (That X is totally disconnected must then be assumed;
 under Gutev's stronger hypothesis it follows, by his Corollary 5.3.) The new step is the lemma in Section
